@@ -48,7 +48,7 @@ delete $used{$_} for grep { /^MCP::Wiki(?:::|$)/ } keys %used;
 ok( scalar keys %used, 'found loaded modules in lib/ and bin/' );
 
 # cpanfile: top-level (runtime) requires/recommends only
-my ( %requires, %recommends, $min_perl );
+my ( %requires, %version, %recommends, $min_perl );
 my $depth = 0;
 for my $line ( path('cpanfile')->lines_utf8 ) {
   $line =~ s/#.*//;
@@ -57,6 +57,7 @@ for my $line ( path('cpanfile')->lines_utf8 ) {
   next if $depth;
   $min_perl = $1  if $line =~ /^\s*requires\s+'perl'\s*,\s*'?([0-9._]+)'?/;
   $requires{$1}   = 1 if $line =~ /^\s*requires\s+'([^']+)'/;
+  $version{$1}    = $2 if $line =~ /^\s*requires\s+'([^']+)'\s*,\s*'?([0-9._]+)'?/;
   $recommends{$1} = 1 if $line =~ /^\s*(?:recommends|suggests)\s+'([^']+)'/;
 }
 # perl is a language version, not a module: checked below, not by the loaders
@@ -84,6 +85,9 @@ for my $mod ( sort keys %requires ) {
 
 ok( defined $min_perl && $min_perl >= 5.020, 'cpanfile declares a minimum perl of at least 5.020' )
   or diag( 'minimum perl in cpanfile: '.( $min_perl // 'none' ) );
+
+ok( defined $version{MCP} && $version{MCP} >= 0.08, 'cpanfile requires MCP 0.08 or later: the tools carry annotations' )
+  or diag( 'MCP version in cpanfile: '.( $version{MCP} // 'none' ) );
 
 for my $mod ( sort keys %OPTIONAL ) {
   ok( !$requires{$mod},  $mod.' is not a hard requirement' );

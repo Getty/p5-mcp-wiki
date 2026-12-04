@@ -1,5 +1,5 @@
 requires 'perl', '5.020';
-requires 'MCP';
+requires 'MCP', '0.08';          # 0.08 added tool annotations
 requires 'Mojolicious';          # Required by MCP::Server
 requires 'Moo';
 requires 'namespace::clean';
