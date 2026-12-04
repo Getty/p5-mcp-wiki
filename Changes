@@ -158,11 +158,13 @@
   - bin/mcp-wiki starts with "#!/usr/bin/env perl"; installs rewrite it to
     the installing perl as before.
   - The cpanfile matches the code: perl 5.020 is the declared minimum (what
-    MCP and JSON::Schema::Tiny already require), namespace::clean is a
-    runtime requirement, Git::Raw is recommended (history degrades cleanly
-    without it); Markdown::Perl, Syntax::Keyword::Try, JSON::MaybeXS (now
-    test only) and Digest::SHA (core) are no longer declared. t/05-cpanfile.t
-    keeps it in sync.
+    MCP and JSON::Schema::Tiny already require), Moo and namespace::clean
+    are runtime requirements, Git::Raw is recommended (history degrades
+    cleanly without it); Markdown::Perl, Syntax::Keyword::Try,
+    JSON::MaybeXS (now test only) and Digest::SHA (core) are no longer
+    declared. 0.001 declared neither Moo nor Types::Standard, so its tests
+    failed wherever those were not installed already; Types::Standard is
+    no longer used. t/05-cpanfile.t keeps it in sync.
   - Every module and bin/mcp-wiki carries its own $VERSION, the same as the
     distribution's. The server no longer needs the signatures feature.
   - MCP::Wiki::Git is a deprecated thin wrapper around
