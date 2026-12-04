@@ -1,0 +1,42 @@
+---
+claimed_at: 2026-12-04T10:27:15Z
+claimed_by: ct-1204
+class: standard
+completed: 2026-12-04T10:27:15Z
+created: 2026-12-04T09:01:50Z
+id: 69
+priority: high
+started: 2026-12-04T10:27:15Z
+status: done
+tags:
+- cpantesters
+- tests
+title: '0.001 CPAN Testers: the FAIL reports of MCP-Wiki 0.001'
+updated: 2026-12-04T10:27:15Z
+---
+
+MCP-Wiki 0.001 on CPAN Testers (2026-12-04): 80 FAIL, 113 PASS. The causes below are grouped by the first failing file and its first message; they are leads, not findings.
+
+Groups (count, first failing file :: first message; perl/OS):
+ 69x t/00-load.t :: at t/00-load.t line 14.
+     5.26.3/openbsd, 5.28.0/openbsd, 5.28.1/openbsd, 5.28.3/openbsd, 5.30.1/openbsd(2), 5.30.3/linux, 5.32.0/linux(2), 5.32.0/openbsd, 5.32.1/linux(3), 5.34.0/linux(2), 5.34.1/linux(2), 5.34.3/linux(2), 5.36.0/linux(4), 5.36.1/linux(2), 5.36.3/linux(2), 5.38.0/linux(2), 5.38.2/linux(2), 5.38.3/linux(2), 
+ 11x t/10-toc.t :: at t/00-load.t line 14.
+     5.28.0/openbsd, 5.28.2/openbsd(2), 5.28.3/openbsd, 5.30.0/openbsd(2), 5.30.2/openbsd(2), 5.30.3/openbsd(2), 5.32.0/openbsd
+
+Coordinator's reading: t/00-load.t (69x): the modules do not load, first because Moo.pm is missing on the smoker: is every module lib uses declared in the cpanfile, and did the 0.001 META carry it? t/10-toc.t on OpenBSD (11x).
+
+Done: every cause either fixed here (test red before, green after) or shown to be fixed on main already (name the commit) or a genuine platform limit (skip with reason, only there). Full suite green.
+
+2026-12-04 09:13 WIP: all 80 reports share one cause: the 0.001 META lacked runtime prereqs. 77x Can't locate Moo.pm, 3x Can't locate Types/Standard.pm (srezic's linux-gnu smokers, Moo present there). The 'OpenBSD t/10-toc.t' group (11x) is the same Moo failure, misgrouped by interleaved stderr/stdout of t/00-load.t. 0.001 cpanfile (commit 7558618) declared neither Moo nor Types::Standard. On main: 4061710 (k5) added Moo to cpanfile plus guard t/05-cpanfile.t; c2e81e6 (k9) dropped Types::Standard from lib. Next: prove it on a smoker-like clean container (built dist, only requires installed); checking whether 'requires MCP' without a floor still breaks smokers holding MCP 0.08 (reports show MCP 0.08, lib uses tool annotations = 0.08, tests use MCP::Server::Legacy = 0.15).
+
+2026-12-04 09:30 WIP: reproduced in perl:5.36 container (0.001 tarball from CPAN, only its declared requires installed via cpanm --installdeps): t/00-load.t fails 6/7 with Can't locate Moo.pm at Document.pm:6, Server.pm:6, TOC/Entry.pm:4, Git.pm:6, Git/History.pm:6 - same as the reports. Current t/05-cpanfile.t run against the 0.001 tree (git archive 7558618) is red on 'Moo is declared' and 'Types::Standard is declared'. Local suite on ct-1204 (= main a56a47b): prove -lr t/ 54 files / 970 tests PASS; without Git::Raw 54 / 811 PASS, 7 real-API files skipped. Built dist 0.002 META runtime requires: MCP, Mojolicious, Moo, Path::Tiny, namespace::clean, perl 5.020. Waiting on the container run of the 0.002 tarball (plain, and with MCP 0.08 as the smokers had).
+
+2026-12-04 09:42 WIP: 0.002 tarball (dzil build of ct-1204 = main a56a47b) in a fresh perl:5.36 container, only declared requires installed (cpanm --installdeps, no recommends, so no Git::Raw): make test PASS, 56 files / 790 tests. Same with MCP 0.08 preinstalled, as on the reporting smokers: PASS, 679 tests (t/34, t/46 skip by design below MCP 0.15). So both causes are fixed on main: Moo by 4061710 (k5), Types::Standard by 4061710 + c2e81e6 (k9); t/05-cpanfile.t is the regression test (red on the 0.001 tree). Only gap: the Changes bullet from k5 does not name Moo; release-manager is amending it in one commit on ct-1204.
+
+2026-12-04 09:54 Done on ct-1204. Cause 1 (Moo missing from 0.001 META; 77 reports incl. the 11x 'OpenBSD t/10-toc.t' group, which is the same failure in interleaved output): fixed on main by 4061710 (k5), regression test t/05-cpanfile.t (red on the 0.001 tree: 'Moo is declared'). Cause 2 (Types::Standard missing; 3 reports): fixed on main by 4061710 + c2e81e6 (k9), held by t/05-cpanfile.t ('Types::Standard is declared' red on 0.001) and t/07-no-dead-code.t. No lib change needed. Commit e58bb21: Changes bullet on the cpanfile now names Moo and what 0.001 lacked. Verified on e58bb21: prove -lr t/ 54 files/970 tests PASS; with Git::Raw hidden 54/811 PASS (7 real-API files skip). Built dist in a fresh perl:5.36 container with only declared requires: PASS (790 tests), and with MCP 0.08 as on the smokers: PASS (679 tests).
+
+2026-12-04 09:54 Also found: cpanfile requires MCP without a version; lib registers tool annotations (MCP 0.08+). MCP 0.08 measured green (t/34, t/46 skip below MCP 0.15); below 0.08 untested.
+
+2026-12-04 10:09 WIP (coordinator follow-up, MCP floor): built dist (e58bb21) in perl:5.36 with MCP 0.07 preinstalled, only declared requires: make test FAIL - t/65, t/66, t/67 die with Can't locate object method "annotations" via package "MCP::Tool" (0.07 has no annotations attribute). Probe of tools/list: MCP 0.07 15 tools / 0 with annotations, MCP 0.08 15 / 15. MCP 0.08 measured green before (679 tests). Floor = 0.08: cpanfile requires 'MCP', '0.08', t/05-cpanfile.t holds it, Changes bullet names it. Dispatching mcp-wiki-worker (cpanfile + t/05), then release-manager (Changes + commit).
+
+2026-12-04 10:24 MCP floor done: commit 0c5a616 'Require MCP 0.08, the first release with tool annotations (k69)' - cpanfile requires 'MCP', '0.08'; t/05-cpanfile.t asserts the floor (red on the e58bb21 cpanfile: 'MCP version in cpanfile: none', green now); Changes cpanfile bullet names it. Evidence: built dist with MCP 0.07 FAIL (t/65, t/66, t/67: no MCP::Tool->annotations; tools/list 0/15 annotated), with MCP 0.08 PASS (679 tests, 15/15 annotated). Suite on 0c5a616: prove -lr t/ 54 files/971 tests PASS; without Git::Raw 54/812 PASS (7 real-API files skip). Card stays in review; the 'Also found' on the MCP floor is resolved by this commit.
