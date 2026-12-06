@@ -10,7 +10,13 @@ use MCP::Wiki::Server;
 # argument nor a page name may move a read, a write or a delete elsewhere.
 
 my $SECRET = 'top secret';
-my $can_symlink = eval { symlink( '', '' ); 1 };
+my $can_symlink = do {
+    # symlink() existing says nothing: Windows accounts without the privilege
+    # get EPERM at the first real link. Only a real link in a tempdir tells.
+    my $probe = tempdir;
+    $probe->child('target')->spew_utf8('x');
+    eval { symlink( 'target', $probe->child('link')->stringify ) } ? 1 : 0;
+};
 
 # Fresh tree per subtest:
 #

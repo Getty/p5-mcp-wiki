@@ -10,7 +10,14 @@ use MCP::Wiki::Server;
 # Reading and writing through the link keeps working, and so does a rename or
 # delete of a page that merely lies in a symlinked directory.
 
-plan skip_all => 'symlink() unavailable' unless eval { symlink( '', '' ); 1 };
+my $can_symlink = do {
+    # symlink() existing says nothing: Windows accounts without the privilege
+    # get EPERM at the first real link. Only a real link in a tempdir tells.
+    my $probe = tempdir;
+    $probe->child('target')->spew_utf8('x');
+    eval { symlink( 'target', $probe->child('link')->stringify ) } ? 1 : 0;
+};
+plan skip_all => 'creating a symlink is not permitted here' unless $can_symlink;
 
 my $wiki = tempdir;
 $wiki->child('real')->mkpath;

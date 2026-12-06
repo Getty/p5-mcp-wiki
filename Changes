@@ -1,4 +1,7 @@
 {{$NEXT}}
+  - The test suite passes on Windows accounts without the symlink privilege:
+    the tests with symlinked fixtures create a real link to decide and skip
+    their symlink parts when that is refused.
   - The test suite passes on Windows: t/08-docker.t skips the container
     entrypoint checks, which need the POSIX shell of the Linux image.
   - Breaking: heading_path is the chain of a section's ancestors only. With
