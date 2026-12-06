@@ -1,0 +1,27 @@
+---
+class: standard
+completed: 2026-12-06T12:20:44Z
+created: 2026-12-06T12:11:08Z
+id: 71
+priority: high
+started: 2026-12-06T12:20:44Z
+status: done
+tags:
+- windows
+- tests
+- bug
+title: 'Windows without symlink privilege: t/36, t/58, t/61 die at the symlink setup'
+updated: 2026-12-06T12:20:44Z
+---
+
+On Windows (perl 5.42, unprivileged account) symlink() is implemented but creating a link fails with "Operation not permitted". t/36-server-path-security.t, t/58-server-symlink-rename-delete.t and t/61-server-bounded-output.t probe with `eval { symlink("", ""); 1 }`, which only tells whether symlink() exists, then `die "symlink: $!"` at the first real link (t/36 line 51, t/58 line 19, t/61 line 23).
+
+t/39, t/55, t/56 and t/67 already probe by creating a real link and pass there.
+
+Done when:
+- t/36, t/58 and t/61 decide on symlink support by creating a real link in their own tempdir (the pattern of t/39/t/67), and skip the symlink parts with a reason when that fails; everything that does not need a link still runs.
+- A test drives the "link creation refused" branch on Linux too (e.g. a local override of CORE::GLOBAL::symlink or a seam), so the skip path is proven without Windows.
+- The full suite stays green on Linux.
+- One Changes line naming the result for Windows users.
+
+Fix d31ec4b on branch ct-1206h. Cause: t/36, t/58, t/61 probed with symlink() on empty strings, which only tells that symlink() exists; Windows accounts without the privilege get EPERM at the first real link. Now they create a real link in a tempdir and skip the symlink parts with a reason. t/71 runs all three with CORE::GLOBAL::symlink refusing (EPERM): red against the old files (die at t/36:51, t/58:19, t/61:23), green now. Suite 975 tests green, 816 without Git::Raw. Windows counter-run is the hub's.
