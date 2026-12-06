@@ -471,7 +471,10 @@ subtest 'nothing below .git is a page' => sub {
     rejected_ok( $f, 'create_page', { page => 'sub/.git/new.md', content => 'x' }, 'nested, new' );
     rejected_ok( $f, 'create_page', { page => 'neu/.git/hooks/x.md', content => 'x' },
         'below a new directory' );
-    ok( !-e $f->{wiki}->child($_), "$_ is not created" ) for qw( .GIT .Git sub/.git neu );
+    # Check the files the requests would have created, never the directory names: on a
+    # case-insensitive file system .GIT, .Git and sub/.git name the fixture's own .git.
+    ok( !-e $f->{wiki}->child($_), "$_ is not created" )
+        for qw( .GIT/new.md .Git/new.md sub/.git/new.md neu );
     rejected_ok( $f, 'get_toc',     { page => 'sub/../.git/notes.md' }, 'detour' );
     rejected_ok( $f, 'delete_page', { page => './.git//notes.md' },     'padded name' );
 

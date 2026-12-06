@@ -3,7 +3,10 @@
     the tests with symlinked fixtures create a real link to decide and skip
     their symlink parts when that is refused.
   - The test suite passes on Windows: t/08-docker.t skips the container
-    entrypoint checks, which need the POSIX shell of the Linux image.
+    entrypoint checks, which need the POSIX shell of the Linux image, and
+    t/36-server-path-security.t checks the files a refused request would have
+    created, so case-insensitive file systems do not mistake the fixture's own
+    .git for one.
   - Breaking: heading_path is the chain of a section's ancestors only. With
     "# Intro", "## Alpha", "## Beta", Beta is now Intro#Beta (was
     Intro#Alpha#Beta) and a following "# Other" is Other (was Intro#Other),
