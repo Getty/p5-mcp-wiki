@@ -1,0 +1,31 @@
+---
+class: standard
+completed: 2026-12-06T15:00:10Z
+created: 2026-12-06T14:53:20Z
+id: 72
+priority: high
+started: 2026-12-06T15:00:10Z
+status: done
+tags:
+- windows
+- macos
+- tests
+- bug
+title: 'Case-insensitive file systems: t/36 sees the fixture''s .git as a created
+  .GIT'
+updated: 2026-12-06T15:00:10Z
+---
+
+Windows check after k71 (Strawberry 5.42): t/36 now runs past the symlink setup; every rejection passes, but line 474 fails three times:
+`ok( !-e $f->{wiki}->child($_), "$_ is not created" ) for qw( .GIT .Git sub/.git neu );`
+
+On a case-insensitive file system (Windows, macOS by default) `.GIT` and `.Git` name the fixture's own `.git`, and `sub/.git` names the fixture's `sub/.GIT`, so `-e` is true although nothing was created. t/71 fails with it because it runs t/36.
+
+Done when:
+- t/36 checks what the refused requests would have created (the new files, e.g. `.GIT/new.md`, and the new directory `neu`), not the directory names, so the check holds on case-sensitive and case-insensitive file systems.
+- Any other check of the same kind in the suite is held to the same rule.
+- Linux suite green; one Changes line folded into the existing Windows test line by the current state.
+
+Commit 4f5062c on ct-1206k. Die Prüfung nennt die Dateien, die abgelehnte Requests anlegen würden (.GIT/new.md, .Git/new.md, sub/.git/new.md, neu); sie existieren auf keiner Dateisystemart, außer ein Request hätte sie geschrieben, das fixture-eigene .git passt nicht mehr. Übrige -e-Prüfungen gesichtet (notes, notes.txt, bin, brand-new, stolen.md): kein Fixture-Zwilling. Linux 975 Tests PASS, kein roter Beweis (kein case-insensitives FS).
+
+bereit zum Review, 4f5062c
