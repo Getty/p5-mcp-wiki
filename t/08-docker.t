@@ -53,6 +53,14 @@ is( $shebang, "#!/usr/bin/env perl\n",
     'mcp-wiki finds perl on PATH; the install step rewrites it anyway' );
 
 # -- entrypoint --------------------------------------------------------------
+# The entrypoint is a POSIX shell script for the Linux image and is only ever run
+# inside the container; the stand-ins below need a POSIX shell and a ':' PATH.
+if ( $^O eq 'MSWin32' ) {
+    SKIP: { skip 'the container entrypoint is a POSIX sh script, it does not run on Windows', 17 }
+    done_testing;
+    exit 0;
+}
+
 my $bin = tempdir;
 my $log = $bin->child('log');
 my $err = $bin->child('err');
