@@ -1,0 +1,25 @@
+---
+class: standard
+completed: 2026-12-06T04:39:01Z
+created: 2026-12-06T04:13:24Z
+id: 70
+priority: high
+started: 2026-12-06T04:39:01Z
+status: done
+tags:
+- windows
+- tests
+title: 'Windows: t/08-docker.t runs the sh container entrypoint; skip it where there
+  is no POSIX sh'
+updated: 2026-12-06T04:39:01Z
+---
+
+Pre-release smoke on Windows (Strawberry 5.42.3, machoke, 2026-12-06). The full log is kept by the hub; the brief names it.
+
+t/08-docker.t fails on Windows from 'entrypoint exits cleanly' (got 1) on: the test executes the Docker entrypoint script, which is a POSIX sh script for the Linux image, and every later check reads the output of that run. The entrypoint is only ever used inside the container.
+
+Steps: skip t/08-docker.t (or the entrypoint subtests) when no POSIX sh is available (MSWin32 without sh in PATH), with the reason in the skip message; keep it running on Linux and macOS.
+
+Proof: Linux suite green; the hub reruns Windows.
+
+Cause: t/08-docker.t ran docker-entrypoint.sh (POSIX sh, Linux container only) via bash with stub scripts (#!/bin/bash) under a colon-joined PATH; on Windows rc=1 and every later check read that run (11 of 34 failed). Fix: on MSWin32 the entrypoint section is skipped (17 skips, reason in message); static Dockerfile/dist.ini checks still run there. Decision: skip on MSWin32 unconditionally, not only without sh in PATH - a Git-for-Windows sh would still break on the colon PATH join and the bash shebang stubs. Linux: prove -lr t/ 54 files, 971 tests green. Not red on Linux (the skip is Windows-only); with $^O faked to MSWin32 the file gives 34 tests, 17 skipped. Commit 0856f28 on ct-1206c. Proposed Changes line: 'The test suite passes on Windows: the Docker entrypoint checks are skipped there.
