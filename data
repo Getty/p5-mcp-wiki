@@ -1,0 +1,22 @@
+---
+block_reason: 'Produktentscheidung erforderlich: A) Reftable/SHA-256 nach fehlgeschlagenem
+  Git::Raw-Discover erkennen und präzise ohne History degradieren (empfohlen); echten
+  Git::Raw-Ladefehler bereinigt weitergeben. B) Einschränkung nur dokumentieren und
+  nur Ladefehler korrigieren; gültige Repositories bleiben irreführend als nicht Git.
+  C) Git-CLI-Fallback: deutlich größerer Backend-/Binary-Scope, nicht empfohlen. Bitte
+  A, B oder C entscheiden.'
+blocked: true
+class: standard
+created: 2026-11-06T02:43:01Z
+id: 67
+priority: low
+status: backlog
+tags:
+- git
+- history
+title: Git history on reftable or SHA-256 repositories, and the swallowed Git::Raw
+  load error
+updated: 2026-12-12T22:27:06Z
+---
+
+Found by the final review of the binary Tasks 1-4 (ledger .superpowers/sdd/2026-11-03-binary-mcp-wiki). (1) Git::Raw 0.90 bundles libgit2 1.5, which cannot open a repository created with init.defaultRefFormat=reftable or init.defaultObjectFormat=sha256 (Git 3.0 announced defaults); the server then degrades with "Not a git repository" — misleading for a valid repo. Decide: detect and say so, or document. (2) MCP::Wiki::Git::History wraps require Git::Raw in eval and reports only "Git::Raw is required"; a binary or install whose Git::Raw is present but fails to load hides the real load error. Lane: mcp-wiki-worker.
