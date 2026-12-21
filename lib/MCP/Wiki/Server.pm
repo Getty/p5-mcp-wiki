@@ -57,7 +57,13 @@ has commit_reason_required => (
 
 The L<MCP::Server> the tools are registered on, named C<MCP-Wiki> with the
 distribution's version. Built on first use; one passed to C<new> gets the
-tools added to it.
+tools added to it. This is the embedding API: a host that mounts the wiki in
+its own process calls C<< MCP::Wiki::Server->new(...)->server >> and serves the
+result. C<new> is cheap and free of side effects, because a host builds it
+once to list the tools and once more in every worker: it registers the tools
+and writes nothing, creates nothing, opens no network connection and does not
+check C<wiki_root> (a tool call does). With C<use_git> it also opens the
+repository, read only, and warns once if that cannot be done.
 
 =cut
 has server => (
@@ -1190,7 +1196,8 @@ sub _setup_tools {
     # Tool: get_section_history
     $self->_add_tool(
         name        => 'get_section_history',
-        description => 'Get commit history for a section identified by heading path',
+        description => 'Get commit history for a section identified by heading path, newest first;'
+            .' with limit only that many commits',
         annotations => $self->_annotations(read_only => 1),
         input_schema => {
             type => 'object',
@@ -1203,6 +1210,11 @@ sub _setup_tools {
                     type => 'string',
                     description => 'Full heading path as get_toc returns it: the #-joined ancestor headings down to the section, e.g. "Introduction#Background"; a # or \ inside a heading\'s own text is written \# or \\\\',
                 },
+                limit => {
+                    type => 'integer',
+                    minimum => 1,
+                    description => 'Return at most this many commits, the newest ones. Default: all',
+                },
             },
             required => ['page', 'heading_path'],
         },
@@ -1213,13 +1225,20 @@ sub _setup_tools {
                 return $tool->text_result("Git history not available (git may not be enabled)", 1);
             }
 
+            my $limit = $args->{limit};
+            return $tool->text_result('Invalid limit: an integer from 1', 1)
+                if defined $limit && (ref $limit || $limit !~ /\A[0-9]+\z/ || $limit < 1);
+
             my $page_path = eval { $self->_resolve_page($args->{page}) }
                 or return $tool->text_result("Invalid page: $@", 1);
 
             # History finds the page in each commit's tree by its canonical
             # name, the one auto-commit stages
             my @commits = eval {
-                $git->get_section_commits($self->_page_name($page_path), $args->{heading_path});
+                $git->get_section_commits(
+                    $self->_page_name($page_path), $args->{heading_path},
+                    defined $limit ? (limit => $limit) : (),
+                );
             };
             if ($@) {
                 return $tool->text_result("Cannot read section history: $@", 1);
@@ -1560,10 +1579,12 @@ existing page. Refuses a name that is itself a symlink.
 
 Deletes the page. Refuses a name that is itself a symlink.
 
-=item C<get_section_history> (C<page>, C<heading_path>)
+=item C<get_section_history> (C<page>, C<heading_path>, optional C<limit>)
 
-The commits that created or changed the section, newest first. Needs
-C<use_git> and L<Git::Raw>.
+The commits that created or changed the section, newest first; with C<limit>
+(an integer from 1) only that many, the newest. Commits that left the page's
+file unchanged are skipped without reading it. Needs C<use_git> and
+L<Git::Raw>.
 
 =item C<restore_section> (C<page>, C<heading_path>, C<commit_hash>, optional C<reason>)
 

@@ -8,6 +8,7 @@ use strict;
 use warnings;
 use MCP::Wiki::Server;
 use Getopt::Long;
+use Path::Tiny ();
 use Pod::Usage;
 
 my $wiki_root = '.';
@@ -23,6 +24,13 @@ GetOptions(
 ) or pod2usage(2);
 
 pod2usage(1) if $help;
+
+# An unusable root is a failed start, not a server whose every call errors
+my $root = eval { Path::Tiny::path($wiki_root)->realpath };
+unless ($root && $root->is_dir) {
+    print STDERR "mcp-wiki: wiki root is not a directory: $wiki_root\n";
+    exit 1;
+}
 
 my $server = MCP::Wiki::Server->new(
     wiki_root => $wiki_root,
@@ -45,7 +53,9 @@ __END__
 =item B<--wiki-root>
 
 Root directory for wiki pages (default: current directory). The tools only
-reach files below this directory; a client cannot name a different one.
+reach files below this directory; a client cannot name a different one. When
+it does not exist or is not a directory, the server refuses to start: it prints
+a message and exits with status 1.
 
 =item B<--git>
 

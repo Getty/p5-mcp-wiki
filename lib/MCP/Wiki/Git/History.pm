@@ -51,7 +51,9 @@ sub _build_repo {
 
     # The repository the wiki root lies in: its own, a parent's, or the one a
     # linked worktree belongs to
-    my $repo = eval { Git::Raw::Repository->discover($self->wiki_root) }
+    # from the resolved path: a root given as ~/wiki is expanded like the
+    # pages are
+    my $repo = eval { Git::Raw::Repository->discover(Path::Tiny::path($self->wiki_root)->realpath->stringify) }
         or croak "Not a git repository: " . $self->wiki_root . "\n";
     croak "Not a git repository with a working directory: " . $self->wiki_root . "\n"
         unless defined $repo->workdir;
@@ -145,6 +147,7 @@ sub _section_at {
 =method get_section_commits
 
     my @commits = $git->get_section_commits('page.md', 'Introduction#Background');
+    my @newest  = $git->get_section_commits('page.md', 'Introduction#Background', limit => 10);
 
 Walks the history from HEAD, newest first, and returns one hashref per commit
 that created or changed the section: the page has a section with that heading
@@ -155,9 +158,18 @@ Each hashref holds C<hash>, C<message>, C<author>, C<email>, C<time>,
 C<heading>, C<line_start>, C<line_end>. Returns nothing while the branch has no
 commits. Dies when the page does not exist in the working tree.
 
+A commit whose blob for the page is the first parent's cannot have changed the
+section and is skipped without reading the page. With C<limit>, a positive
+integer, the walk stops after that many commits found; without it all of them
+are returned.
+
 =cut
 sub get_section_commits {
-    my ($self, $page, $heading_path) = @_;
+    my ($self, $page, $heading_path, %opts) = @_;
+
+    my $limit = $opts{limit};
+    croak "limit must be a positive integer"
+        if defined $limit && (ref $limit || $limit !~ /\A[0-9]+\z/ || $limit < 1);
 
     my $repo = $self->repo;
     # On disk the name is bytes, like the root
@@ -171,13 +183,25 @@ sub get_section_commits {
     my $walker = $repo->walker;
     $walker->push($head);
 
+    my $repo_path = $self->_repo_path($page);
     while (my $commit = $walker->next) {
+        last if defined $limit && @commits >= $limit;
+
+        # The same blob as in the first parent: the page, and so the section,
+        # is unchanged, whatever the commit did elsewhere
+        my ($parent) = $commit->parents;
+        if ($parent) {
+            my $now    = $commit->tree->entry_bypath($repo_path);
+            my $before = $parent->tree->entry_bypath($repo_path);
+            next if !$now && !$before;
+            next if $now && $before && $now->id eq $before->id;
+        }
+
         my ($heading_entry, $text) = $self->_section_at($commit, $page, $heading_path);
         next unless $heading_entry;
 
         # Listed only where the section is new or its text differs from the
         # first parent's
-        my ($parent) = $commit->parents;
         if ($parent) {
             my (undef, $before) = $self->_section_at($parent, $page, $heading_path);
             next if defined $before && $before eq $text;

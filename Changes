@@ -1,4 +1,12 @@
 {{$NEXT}}
+  - bin/mcp-wiki refuses to start on a wiki root that is not a directory,
+    with a message and exit status 1, instead of serving errors on every call.
+  - Git history and commits work for a wiki_root given as ~/wiki: the
+    repository is found from the expanded path, as the pages are.
+  - get_section_history skips commits that left the page's file unchanged,
+    which makes it much faster on long histories, and takes an optional limit.
+  - MCP::Wiki::Server->server is documented and tested as the API for hosts
+    that embed the server; new() stays free of side effects.
   - The test suite passes on Windows accounts without the symlink privilege:
     the tests with symlinked fixtures create a real link to decide and skip
     their symlink parts when that is refused.

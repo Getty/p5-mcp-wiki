@@ -168,7 +168,7 @@ chain: with `# Intro`, `## Alpha`, `## Beta` the second section is
 | `rename_heading` | `page`, `heading_path`, `heading` | `reason`, `expected_hash` | Change the text of a heading, keep its level; answers with the new `heading_path` |
 | `rename_page` | `from`, `to` | `reason` | Rename/move a page |
 | `delete_page` | `page` | `reason` | Delete a page |
-| `get_section_history` | `page`, `heading_path` | | Get git history for a section (needs `use_git` and Git::Raw) |
+| `get_section_history` | `page`, `heading_path` | `limit` | Get git history for a section, newest first, at most `limit` commits (default: all; needs `use_git` and Git::Raw) |
 | `restore_section` | `page`, `heading_path`, `commit_hash` | `reason` | Restore a section from a git commit (needs `use_git` and Git::Raw) |
 
 `reason` becomes the whole git commit message when `use_git` is on; without one
@@ -201,7 +201,8 @@ path, starts anew under the new one.
 
 ## Configuration
 
-- `wiki_root`: Root directory for wiki pages (default: current dir)
+- `wiki_root`: Root directory for wiki pages (default: current dir). `bin/mcp-wiki`
+  refuses to start, with a message and exit status 1, when it is not a directory.
 - `use_git`: Enable git auto-commit on changes (default: 0). Needs the optional
   Git::Raw and a git repository that the wiki root is, or lies in: a
   subdirectory of the repository or a linked worktree (found from the wiki
