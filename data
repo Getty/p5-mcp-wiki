@@ -1,0 +1,17 @@
+---
+claimed_at: 2026-12-24T12:35:51Z
+claimed_by: fleet-worker
+class: standard
+completed: 2026-12-24T12:35:51Z
+created: 2026-12-24T00:53:18Z
+id: 73
+priority: low
+started: 2026-12-24T11:14:07Z
+status: done
+title: 'Release manager agent: dist.ini excludes docs/superpowers'
+updated: 2026-12-24T12:35:51Z
+---
+
+.claude/agents/mcp-wiki-release-manager.md line 32 says dist.ini has no gather_exclude_*. dist.ini now has gather_exclude_match = ^docs/superpowers/. Name that one exclusion; agent, rule and CI files stay in the tarball.
+
+2026-12-24 11:14 Agent file says it now, uncommitted.
