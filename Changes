@@ -1,4 +1,5 @@
 {{$NEXT}}
+  - The CPAN tarball leaves out the development notes under docs/superpowers/.
   - Breaking: heading_path is the chain of a section's ancestors only, so an
     address no longer changes when a sibling is inserted; "\", "#" and a
     closing "[digits]" in a heading are escaped, and later headings with an
