@@ -1,0 +1,77 @@
+{"action":"move","agent":"mcp-wiki-worker","detail":"done","task_id":60,"ts":"2026-11-04T01:42:15Z"}
+{"action":"create","agent":"Torsten Raudssus","detail":"backlog","task_id":65,"ts":"2026-11-04T01:42:48Z"}
+{"action":"create","agent":"Torsten Raudssus","detail":"backlog","task_id":66,"ts":"2026-11-04T01:45:32Z"}
+{"action":"edit","agent":"mcp-wiki-binary-worker","detail":"in-progress","task_id":64,"ts":"2026-11-04T01:47:35Z"}
+{"action":"edit","agent":"mcp-wiki-binary-worker","detail":"in-progress","task_id":64,"ts":"2026-11-05T12:44:51Z"}
+{"action":"edit","agent":"mcp-wiki-binary-worker","detail":"in-progress","task_id":64,"ts":"2026-11-05T12:46:39Z"}
+{"action":"edit","agent":"mcp-wiki-binary-worker","detail":"in-progress","task_id":64,"ts":"2026-11-05T12:47:35Z"}
+{"action":"edit","agent":"mcp-wiki-binary-worker","detail":"in-progress","task_id":64,"ts":"2026-11-05T13:19:27Z"}
+{"action":"edit","agent":"mcp-wiki-binary-worker","detail":"in-progress","task_id":64,"ts":"2026-11-06T02:20:13Z"}
+{"action":"edit","agent":"mcp-wiki-binary-worker","detail":"in-progress","task_id":64,"ts":"2026-11-06T02:21:49Z"}
+{"action":"create","agent":"Torsten Raudssus","detail":"backlog","task_id":67,"ts":"2026-11-06T02:43:01Z"}
+{"action":"create","agent":"Torsten Raudssus","detail":"backlog","task_id":68,"ts":"2026-11-06T02:43:06Z"}
+{"action":"edit","agent":"mcp-wiki-binary-worker","detail":"in-progress","task_id":64,"ts":"2026-11-06T02:46:59Z"}
+{"action":"edit","agent":"mcp-wiki-binary-worker","detail":"in-progress","task_id":64,"ts":"2026-11-06T02:50:42Z"}
+{"action":"edit","agent":"mcp-wiki-binary-worker","detail":"in-progress","task_id":64,"ts":"2026-11-07T00:18:26Z"}
+{"action":"edit","agent":"mcp-wiki-binary-worker","detail":"in-progress","task_id":64,"ts":"2026-11-07T00:32:43Z"}
+{"action":"edit","agent":"mcp-wiki-binary-worker","detail":"in-progress","task_id":64,"ts":"2026-11-10T01:05:29Z"}
+{"action":"edit","agent":"Torsten Raudssus","detail":"in-progress","task_id":64,"ts":"2026-11-10T01:05:34Z"}
+{"action":"move","agent":"Torsten Raudssus","detail":"done","task_id":64,"ts":"2026-11-10T01:05:39Z"}
+{"action":"create","agent":"Torsten Raudssus","detail":"todo","task_id":69,"ts":"2026-12-04T09:01:50Z"}
+{"action":"move","agent":"ct-1204","detail":"in-progress","task_id":69,"ts":"2026-12-04T09:09:48Z"}
+{"action":"edit","agent":"ct-1204","detail":"in-progress","task_id":69,"ts":"2026-12-04T09:13:29Z"}
+{"action":"edit","agent":"ct-1204","detail":"in-progress","task_id":69,"ts":"2026-12-04T09:30:53Z"}
+{"action":"edit","agent":"ct-1204","detail":"in-progress","task_id":69,"ts":"2026-12-04T09:42:29Z"}
+{"action":"edit","agent":"ct-1204","detail":"in-progress","task_id":69,"ts":"2026-12-04T09:54:14Z"}
+{"action":"edit","agent":"ct-1204","detail":"in-progress","task_id":69,"ts":"2026-12-04T09:54:20Z"}
+{"action":"move","agent":"ct-1204","detail":"review","task_id":69,"ts":"2026-12-04T09:54:26Z"}
+{"action":"edit","agent":"ct-1204","detail":"review","task_id":69,"ts":"2026-12-04T10:09:20Z"}
+{"action":"edit","agent":"ct-1204","detail":"review","task_id":69,"ts":"2026-12-04T10:24:15Z"}
+{"action":"move","agent":"ct-1204","detail":"done","task_id":69,"ts":"2026-12-04T10:27:15Z"}
+{"action":"create","agent":"Torsten Raudssus","detail":"todo","task_id":70,"ts":"2026-12-06T04:13:24Z"}
+{"action":"move","agent":"mcp-wiki-binary-worker","detail":"in-progress","task_id":70,"ts":"2026-12-06T04:27:39Z"}
+{"action":"edit","agent":"mcp-wiki-binary-worker","detail":"in-progress","task_id":70,"ts":"2026-12-06T04:35:20Z"}
+{"action":"move","agent":"mcp-wiki-binary-worker","detail":"review","task_id":70,"ts":"2026-12-06T04:35:27Z"}
+{"action":"edit","agent":"Torsten Raudssus","detail":"review","task_id":70,"ts":"2026-12-06T04:38:54Z"}
+{"action":"move","agent":"Torsten Raudssus","detail":"done","task_id":70,"ts":"2026-12-06T04:39:01Z"}
+{"action":"create","agent":"Torsten Raudssus","detail":"todo","task_id":71,"ts":"2026-12-06T12:11:08Z"}
+{"action":"move","agent":"binary-worker","detail":"in-progress","task_id":71,"ts":"2026-12-06T12:12:05Z"}
+{"action":"edit","agent":"binary-worker","detail":"in-progress","task_id":71,"ts":"2026-12-06T12:16:52Z"}
+{"action":"move","agent":"binary-worker","detail":"review","task_id":71,"ts":"2026-12-06T12:16:57Z"}
+{"action":"edit","agent":"Torsten Raudssus","detail":"review","task_id":71,"ts":"2026-12-06T12:20:39Z"}
+{"action":"move","agent":"Torsten Raudssus","detail":"done","task_id":71,"ts":"2026-12-06T12:20:44Z"}
+{"action":"create","agent":"Torsten Raudssus","detail":"todo","task_id":72,"ts":"2026-12-06T14:53:20Z"}
+{"action":"move","agent":"binary-worker","detail":"in-progress","task_id":72,"ts":"2026-12-06T14:55:21Z"}
+{"action":"edit","agent":"binary-worker","detail":"in-progress","task_id":72,"ts":"2026-12-06T14:55:43Z"}
+{"action":"handoff","agent":"binary-worker","detail":"review","task_id":72,"ts":"2026-12-06T14:55:47Z"}
+{"action":"edit","agent":"Torsten Raudssus","detail":"review","task_id":72,"ts":"2026-12-06T15:00:05Z"}
+{"action":"move","agent":"Torsten Raudssus","detail":"done","task_id":72,"ts":"2026-12-06T15:00:10Z"}
+{"action":"move","agent":"mcp-wiki-worker","detail":"in-progress","task_id":61,"ts":"2026-12-12T21:20:00Z"}
+{"action":"move","agent":"mcp-wiki-worker","detail":"in-progress","task_id":62,"ts":"2026-12-12T21:20:07Z"}
+{"action":"move","agent":"mcp-wiki-worker","detail":"in-progress","task_id":63,"ts":"2026-12-12T21:20:14Z"}
+{"action":"move","agent":"mcp-wiki-worker","detail":"in-progress","task_id":65,"ts":"2026-12-12T21:20:21Z"}
+{"action":"edit","agent":"Torsten Raudssus","detail":"backlog","task_id":59,"ts":"2026-12-12T22:08:08Z"}
+{"action":"edit","agent":"Torsten Raudssus","detail":"backlog","task_id":68,"ts":"2026-12-12T22:19:30Z"}
+{"action":"edit","agent":"Torsten Raudssus","detail":"backlog","task_id":66,"ts":"2026-12-12T22:23:28Z"}
+{"action":"edit","agent":"Torsten Raudssus","detail":"backlog","task_id":67,"ts":"2026-12-12T22:27:06Z"}
+{"action":"move","agent":"karr-eight-cards-jvo","detail":"in-progress","task_id":61,"ts":"2026-12-12T22:32:58Z"}
+{"action":"move","agent":"karr-eight-cards-jvo","detail":"in-progress","task_id":62,"ts":"2026-12-12T22:34:56Z"}
+{"action":"move","agent":"karr-eight-cards-jvo","detail":"in-progress","task_id":63,"ts":"2026-12-12T22:36:53Z"}
+{"action":"move","agent":"karr-eight-cards-jvo","detail":"in-progress","task_id":65,"ts":"2026-12-12T22:38:53Z"}
+{"action":"edit","agent":"karr-eight-cards-jvo","detail":"todo","task_id":61,"ts":"2026-12-12T22:43:30Z"}
+{"action":"edit","agent":"karr-eight-cards-jvo","detail":"todo","task_id":62,"ts":"2026-12-12T22:45:24Z"}
+{"action":"edit","agent":"karr-eight-cards-jvo","detail":"todo","task_id":63,"ts":"2026-12-12T22:46:54Z"}
+{"action":"edit","agent":"karr-eight-cards-jvo","detail":"todo","task_id":65,"ts":"2026-12-12T22:48:14Z"}
+{"action":"edit","agent":"Torsten Raudssus","detail":"todo","task_id":61,"ts":"2026-12-21T07:12:28Z"}
+{"action":"move","agent":"Torsten Raudssus","detail":"done","task_id":61,"ts":"2026-12-21T07:12:34Z"}
+{"action":"edit","agent":"Torsten Raudssus","detail":"todo","task_id":62,"ts":"2026-12-21T07:12:41Z"}
+{"action":"move","agent":"Torsten Raudssus","detail":"done","task_id":62,"ts":"2026-12-21T07:12:47Z"}
+{"action":"edit","agent":"Torsten Raudssus","detail":"todo","task_id":63,"ts":"2026-12-21T07:12:53Z"}
+{"action":"move","agent":"Torsten Raudssus","detail":"done","task_id":63,"ts":"2026-12-21T07:13:00Z"}
+{"action":"edit","agent":"Torsten Raudssus","detail":"todo","task_id":65,"ts":"2026-12-21T07:13:06Z"}
+{"action":"move","agent":"Torsten Raudssus","detail":"done","task_id":65,"ts":"2026-12-21T07:13:12Z"}
+{"action":"edit","agent":"Torsten Raudssus","detail":"done","task_id":62,"ts":"2026-12-21T07:13:18Z"}
+{"action":"move","agent":"p5-mcp-wiki","detail":"todo","task_id":68,"ts":"2026-12-24T00:37:16Z"}
+{"action":"edit","agent":"p5-mcp-wiki","detail":"todo","task_id":68,"ts":"2026-12-24T00:37:23Z"}
+{"action":"move","agent":"p5-mcp-wiki","detail":"in-progress","task_id":68,"ts":"2026-12-24T00:37:31Z"}
+{"action":"handoff","agent":"p5-mcp-wiki","detail":"review","task_id":68,"ts":"2026-12-24T00:45:43Z"}
