@@ -1,0 +1,15 @@
+---
+class: standard
+completed: 2026-12-24T04:01:34Z
+created: 2026-12-24T03:12:34Z
+id: 74
+priority: medium
+started: 2026-12-24T04:01:34Z
+status: done
+title: t/75-server-embedding.t warns 'redefined' on perl 5.20 to 5.34
+updated: 2026-12-24T04:01:34Z
+---
+
+local *IO::Socket::INET::new = sub warns "redefined" on perl 5.20 to 5.34; add no warnings redefine in the do block.
+
+no warnings redefine in t/75. prove -lr t 1049 ok, bin/smoke --perl 5.20 PASS. Uncommitted.
