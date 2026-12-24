@@ -28,9 +28,9 @@ commit hash.
    still eyeball string `require`s and modules only tests load. `Git::Raw` stays a
    `recommends`.
 2. **dist.ini** — `[@Author::GETTY]`, `copyright_year` current, `docker_image =
-   raudssus/mcp-wiki` the only registry setting (t/08 pins the Docker setup). No
-   `gather_exclude_*`: `.claude/`, `CLAUDE.md` and `misc/agent-context/` in the tarball are
-   the bundle default, not a finding.
+   raudssus/mcp-wiki` the only registry setting (t/08 pins the Docker setup). The one
+   exclusion is `gather_exclude_match = ^docs/superpowers/`: `.claude/`, `CLAUDE.md` and
+   `misc/agent-context/` in the tarball are the bundle default, not a finding.
 3. **`$VERSION`** — the next, unreleased version, the same in every module and
    `bin/mcp-wiki` (t/69); above the last version heading in `Changes`, never copied back from
    CPAN.
