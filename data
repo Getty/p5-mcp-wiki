@@ -1,0 +1,20 @@
+---
+class: standard
+completed: 2026-12-24T00:53:12Z
+created: 2026-11-06T02:43:06Z
+id: 68
+priority: low
+started: 2026-12-24T00:37:16Z
+status: done
+tags:
+- release
+- dist
+title: docs/superpowers/ ships in the CPAN tarball
+updated: 2026-12-24T00:53:12Z
+---
+
+Found by the final review of the binary Tasks 1-4: the specs and plans under docs/superpowers/ (added in 86b881e) are gathered into the CPAN dist. Whether they belong there or get pruned in dist.ini is the maintainer's call; check at the next pre-release audit. Lane: mcp-wiki-release-manager.
+
+Decision from the dispatch brief: B, leave docs/superpowers/ out of the CPAN tarball.
+
+dist.ini: gather_exclude_match ^docs/superpowers/; build into .tmp/MCP-Wiki-nachher has no docs/, agent/CI files and scripts/ still ship; prove -lr t/ 1049 pass; fleet-housecheck 0 errors. The mcp-wiki-release-manager audit text still says 'No gather_exclude_*' and wants an update. Uncommitted.
