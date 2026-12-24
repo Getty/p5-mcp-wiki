@@ -15,6 +15,7 @@ my $dir = tempdir;
 my @warnings;
 my $server = do {
     local $SIG{__WARN__} = sub { push @warnings, @_ };
+    no warnings 'redefine';
     local *IO::Socket::INET::new = sub { die "network used in the constructor\n" };
     MCP::Wiki::Server->new( wiki_root => "$dir" );
 };
